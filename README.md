@@ -20,26 +20,15 @@
 
 ---
 
-## 🛠️ Tech Stack & 100% Free Production Architecture
+## 🛠️ Technology Stack
 
-| Layer | Technology | Free Tier / Production Provider |
-|---|---|---|
-| **Frontend** | React 18, Vite, Tailwind CSS, Lucide Icons, Framer Motion, Recharts, React-Leaflet | **Vercel / Netlify / Render** (Unlimited free deployments) |
-| **Backend API** | Node.js, Express.js, REST API | **Render** (Free Web Service tier) |
-| **Database** | Relational SQL via **Prisma ORM** (SQLite for local dev, PostgreSQL for production) | **Neon.tech / Supabase** (500MB free PostgreSQL) |
-| **AI / GenAI** | Google Gemini 1.5 Flash + Heuristic Fallback Engine | **Google AI Studio** (100% Free: 1,500 req/day) |
-| **Auth** | JWT (JSON Web Tokens) with bcrypt password hashing | Self-hosted Express (Free) |
-| **Maps & QR** | OpenStreetMap / Leaflet, `qrcode.react` | Open-source, zero API cost |
-
----
-
-## 🔑 Demo Credentials
-
-| Role | Email | Password |
-|---|---|---|
-| **Demo Traveler** | `demo@yatraverse.app` | `demo1234` |
-| **Admin User** | `admin@yatraverse.app` | `admin1234` |
-
-*(You can also click **"Explore as Guest"** on the login page for instant 1-click access!)*
+| Layer | Technologies and implementation |
+|---|---|
+| **Frontend** | React 18, Vite, Tailwind CSS, Lucide Icons, Framer Motion, Recharts, React-Leaflet |
+| **Backend API** | Node.js and Express.js REST API, deployed alongside the frontend on Vercel |
+| **Database** | PostgreSQL, accessed by the Express API through Prisma ORM; Supabase provides the hosted PostgreSQL database |
+| **Authentication** | Supabase Auth for sign-in and registration; the Express API validates Supabase access tokens |
+| **AI / GenAI** | Google Gemini 3.5 models with a heuristic fallback engine |
+| **Maps and QR codes** | OpenStreetMap, Leaflet, and `qrcode.react` |
 
 ---
