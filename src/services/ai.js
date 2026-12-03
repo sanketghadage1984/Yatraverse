@@ -132,7 +132,7 @@ export const HybridAIProvider = {
           method: 'POST',
           body: JSON.stringify({
             messages,
-            tripName: context?.trip?.name,
+            tripContext: context?.trip,
           }),
         });
         if (res?.reply) {

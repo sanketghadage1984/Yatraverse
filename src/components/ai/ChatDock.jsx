@@ -16,8 +16,31 @@ export function ChatDock() {
   const chat = useWorldStore((s) => s.chat);
   const setChat = useWorldStore((s) => s.setChat);
   const trips = useWorldStore((s) => s.trips);
+  const stops = useWorldStore((s) => s.stops);
+  const cities = useWorldStore((s) => s.cities);
   const tripId = loc.pathname.match(/\/trips\/([^/]+)/)?.[1];
   const trip = useMemo(() => trips.find((t) => t.id === tripId), [trips, tripId]);
+  const tripContext = useMemo(() => {
+    if (!trip) return null;
+    return {
+      name: trip.name,
+      start_date: trip.start_date,
+      end_date: trip.end_date,
+      budget_cap: trip.budget_cap,
+      stops: stops
+        .filter((stop) => stop.trip_id === trip.id)
+        .sort((a, b) => a.order_index - b.order_index)
+        .slice(0, 8)
+        .map((stop) => {
+          const city = cities.find((item) => item.id === stop.city_id);
+          return {
+            city: city ? `${city.name}, ${city.country}` : 'Unknown destination',
+            start_date: stop.start_date,
+            end_date: stop.end_date,
+          };
+        }),
+    };
+  }, [trip, stops, cities]);
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
@@ -36,7 +59,7 @@ export function ChatDock() {
     let acc = '';
     const id = uid('m');
     try {
-      for await (const chunk of getAI().chat(hist, { trip })) {
+      for await (const chunk of getAI().chat(hist, { trip: tripContext })) {
         acc += chunk;
         setChat([...hist, { id, role: 'assistant', content: acc }]);
       }

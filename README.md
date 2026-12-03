@@ -2,6 +2,8 @@
 
 > An intelligent, full-stack travel planning platform built with React 18, Vite, Tailwind CSS, Express.js, Prisma, and Gemini AI.
 
+[**Open the live app on Vercel →**](https://yatraverse-pi.vercel.app)
+
 ---
 
 ## ✨ Features
@@ -31,41 +33,6 @@
 
 ---
 
-## 🚀 Quick Start (Local Development)
-
-### 1. Prerequisites
-- Node.js 18+ installed
-- npm or pnpm
-
-### 2. Frontend Setup
-```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/yatraverse.git
-cd yatraverse
-
-# Install dependencies
-npm install
-
-# Start Vite dev server (runs on http://localhost:5173)
-npm run dev
-```
-
-### 3. Backend Setup
-```bash
-cd server
-
-# Install dependencies
-npm install
-
-# Initialize and seed database
-npm run setup
-
-# Start Express API server (runs on http://localhost:5000)
-npm run dev
-```
-
----
-
 ## 🔑 Demo Credentials
 
 | Role | Email | Password |
@@ -76,36 +43,3 @@ npm run dev
 *(You can also click **"Explore as Guest"** on the login page for instant 1-click access!)*
 
 ---
-
-## ☁️ Zero-Cost Cloud Deployment Guide
-
-### Step 1: Free Cloud Database (Neon / Supabase)
-1. Sign up at [neon.tech](https://neon.tech) or [supabase.com](https://supabase.com) (free PostgreSQL, no credit card required).
-2. Create a project named `yatraverse`.
-3. Copy your PostgreSQL connection string into `server/.env`:
-   ```env
-   DATABASE_URL="postgresql://user:password@host/yatraverse?sslmode=require"
-   ```
-4. Run `npx prisma db push` to create all tables in seconds.
-
-### Step 2: Deploy Backend to Render (Free Web Service)
-1. Go to [render.com](https://render.com) and create a **Web Service** connected to your repo.
-2. Root Directory: `server`
-3. Build Command: `npm install && npx prisma generate`
-4. Start Command: `node index.js`
-5. Add Environment Variables:
-   - `DATABASE_URL`: Your Neon/Supabase PostgreSQL connection string
-   - `JWT_SECRET`: A secure random secret
-   - `GEMINI_API_KEY`: Your free Gemini API key from Google AI Studio
-
-### Step 3: Deploy Frontend to Vercel (Free)
-1. Go to [vercel.com](https://vercel.com) and import the repo.
-2. Build Command: `npm run build`
-3. Output Directory: `dist`
-4. Add Environment Variable:
-   - `VITE_API_URL`: Your deployed Render API URL (e.g. `https://yatraverse-api.onrender.com`)
-
----
-
-## 📄 License
-MIT License. Built for hackathons & competitions.
